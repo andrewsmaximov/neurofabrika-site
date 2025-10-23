@@ -334,7 +334,7 @@
       <a href="#services">Услуги</a>
       <a href="#products">Решения</a>
       <a href="#contact">Контакты</a>
-      <div class="theme-btn" id="themeToggle">🌙</div>
+      <div class="theme-btn" id="themeToggle" aria-label="Переключить тему">🌙</div>
     </div>
   </nav>
 
@@ -487,14 +487,19 @@
     const toggle=document.getElementById('themeToggle');
     const html=document.documentElement;
     const stored=localStorage.getItem('nf_theme');
-    if(stored){html.setAttribute('data-theme',stored);}
-    
+
+    const applyTheme=theme=>{
+      html.setAttribute('data-theme',theme);
+      toggle.textContent=theme==='dark'?'🌙':'☀️';
+    };
+
+    applyTheme(stored||'dark');
+
     toggle.addEventListener('click',()=>{
       const cur=html.getAttribute('data-theme')||'dark';
       const next=cur==='dark'?'light':'dark';
-      html.setAttribute('data-theme',next);
+      applyTheme(next);
       localStorage.setItem('nf_theme',next);
-      toggle.textContent=next==='dark'?'🌙':'☀️';
     });
 
     function openTelegram(){
